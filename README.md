@@ -45,36 +45,6 @@ npm run dev        # runs on http://localhost:5173
 
 ---
 
-## Deployment on Railway
-
-### 1. Push to GitHub
-```bash
-git init
-git add .
-git commit -m "initial commit"
-gh repo create taskflow --public --push
-```
-
-### 2. Deploy Backend
-1. Go to [railway.app](https://railway.app) → New Project → Deploy from GitHub
-2. Select your repo → choose the `backend` folder (set **Root Directory** to `backend`)
-3. Add environment variables:
-   - `MONGO_URI` = your MongoDB Atlas connection string
-   - `JWT_SECRET` = any random secret string
-   - `FRONTEND_URL` = your frontend Railway URL (set after deploying frontend)
-4. Deploy — copy the generated URL (e.g. `https://taskflow-backend.up.railway.app`)
-
-### 3. Deploy Frontend
-1. New Service → same repo → Root Directory: `frontend`
-2. Add environment variable:
-   - `VITE_API_URL` = `https://your-backend.up.railway.app/api`
-3. Deploy
-
-### 4. Update CORS
-Go back to backend service → update `FRONTEND_URL` to your frontend Railway URL → redeploy.
-
----
-
 ## API Endpoints
 
 | Method | Endpoint | Auth | Description |
